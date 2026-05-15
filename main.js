@@ -5,7 +5,7 @@ let gameContainerColor = [0, 0, 0];
 let debugNum = 0;
 const numToHex = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'];
 const notes = ['g3','gs3','ab3','a3','as3','bb3','b3','c4','cs4','db4','d4','ds4','eb4','e4','f4','fs4','gb4','g4','gs4','ab4','a4','as4','bb4','b4','c5','cs5','db5','d5','ds5','eb5','e5','f5','fs5','gb5','g5','gs5','ab5','a5','as5','bb5','b5'];
-const trumpetNotesDictionary = {g3:5,gs3:3,ab3:3,a3:6,as3:4,bb3:4,b3:2,c4:0,cs4:7,db4:7,d4:5,ds4:3,eb4:3,e4:6,f4:4,fs4:2,gb4:2,g4:0,gs4:3,ab4:3,a4:6,as4:4,bb4:4,b4:2,c5:0,cs5:6,db5:6,d5:4,ds5:6,eb5:2,e5:0,f5:4,fs5:2,gb5:2,g5:0,gs5:3,ab5:3,a5:6,as5:4,bb5:4,b5:2};
+const trumpetNotesDictionary = {g3:5,gs3:3,ab3:3,a3:6,as3:4,bb3:4,b3:2,c4:0,cs4:7,db4:7,d4:5,ds4:3,eb4:3,e4:6,f4:4,fs4:2,gb4:2,g4:0,gs4:3,ab4:3,a4:6,as4:4,bb4:4,b4:2,c5:0,cs5:6,db5:6,d5:4,ds5:3,eb5:2,e5:0,f5:4,fs5:2,gb5:2,g5:0,gs5:3,ab5:3,a5:6,as5:4,bb5:4,b5:2};
 const everyNote = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40];
 const wholeNotes = [0,3,6,7,10,13,14,17,20,23,24,27,30,31,34,37,40];
 const sharpsAndFlatNotes = [1,2,4,5,8,9,11,12,15,16,18,19,21,22,25,26,28,29,32,33,35,36,38,39];
@@ -153,7 +153,7 @@ const basicbScaleButton = document.getElementById("basicbScaleButton");
 const bScaleExt1Button = document.getElementById("bScaleExt1Button");
 const bScaleExt2Button = document.getElementById("bScaleExt2Button");
 
-let timer = 60;
+let timer = 1200 * 5;
 let hasStarted = false;
 let pp = false;
 let keyBdown = false;
@@ -221,7 +221,10 @@ document.addEventListener('keyup', (event) => {
 function startup() {
   document.getElementById("finalResult").innerHTML = "";
   retryButton.style.display = 'none';
-  hasStarted = true;
+  gameContainer.style.visibility = "hidden";
+  hasStarted = false;
+  hideAllScaleChoiceContainers();
+  allScaleChoices.style.display = 'grid';
 } 
 
 function onWholeNoteButtonClick() {
@@ -689,6 +692,7 @@ function hideAllScaleChoiceContainers() {
   bbScaleContainer.style.visibility = "hidden";
   bScaleContainer.style.visibility = "hidden";
 }
+
 function onGeneralNoteChoiceButtonClick() {hideAllScaleChoiceContainers();generalNotesContainer.style.visibility = "visible";}
 function oncScaleChoiceButtonClick() {hideAllScaleChoiceContainers();cScaleContainer.style.visibility = "visible";}
 function oncsScaleChoiceButtonClick() {hideAllScaleChoiceContainers();csScaleContainer.style.visibility = "visible";}
@@ -828,7 +832,6 @@ function startTimer() {
   gameContainer.style.visibility = "visible";
   hasStarted = true;
   allScaleChoices.style.display = 'none';
-  timer = 1200;
   updateAnimation();
   timerfunction();
 }
